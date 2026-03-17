@@ -1,0 +1,81 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<title>Number Guessing Game</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#f4f4f4;
+padding-top:100px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:300px;
+margin:auto;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+width:80%;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+background:#0a66c2;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#084a91;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Guess the Number 🎯</h2>
+<p>Guess a number between 1 and 10</p>
+
+<input type="number" id="guess" placeholder="Enter number">
+<br>
+<button onclick="checkGuess()">Submit</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+
+let number = Math.floor(Math.random() * 10) + 1;
+
+function checkGuess(){
+
+let guess = document.getElementById("guess").value;
+
+if(guess == number){
+document.getElementById("result").innerHTML = "🎉 Correct!";
+}
+else if(guess > number){
+document.getElementById("result").innerHTML = "Too high!";
+}
+else{
+document.getElementById("result").innerHTML = "Too low!";
+}
+
+}
+
+</script>
+
+</body>
+</html>
